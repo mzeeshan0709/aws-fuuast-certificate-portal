@@ -6,3 +6,7 @@ fs.copyFileSync(
   path.join("assets", "favicon.png"),
   path.join("dist", "assets", "favicon.png"),
 );
+fs.copyFileSync(
+  path.join("assets", "favicon.svg"),
+  path.join("dist", "assets", "favicon.svg"),
+);
