@@ -2240,7 +2240,7 @@
         };
         window.addEventListener("touchstart", addTouchRipple, { passive: true });
         window.addEventListener("pointerdown", (e) => {
-          if (e.pointerType !== "mouse") addTouchRipple(e);
+          if (e.pointerType === "pen") addTouchRipple(e);
         });
       }
       if (supportsHoverTilt && !prefersReducedMotion) {
