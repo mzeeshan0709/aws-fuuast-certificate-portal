@@ -250,6 +250,61 @@
           opacity: 0.72;
         }
       }
+      @media (hover: none), (pointer: coarse) {
+        body,
+        .controls button.action-btn,
+        .tool-chip-btn,
+        .clear-btn,
+        .admin-actions button {
+          cursor: auto;
+        }
+        .studio-showcase {
+          overflow: hidden;
+        }
+        .canvas-wrapper {
+          transform: none !important;
+          transition: box-shadow 0.2s ease;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          padding: max(10px, env(safe-area-inset-top)) 10px max(24px, env(safe-area-inset-bottom));
+        }
+        .hero-card,
+        .controls,
+        .studio-showcase,
+        .portal-footer {
+          width: 100%;
+        }
+        .hero-card {
+          border-radius: 12px;
+          margin-bottom: 10px;
+        }
+        .controls {
+          position: relative;
+          margin-bottom: 12px;
+        }
+        .studio-showcase {
+          border-radius: 12px;
+          padding: 8px;
+        }
+        .controls input {
+          font-size: 16px;
+        }
+        .portal-footer {
+          margin-top: 14px;
+        }
+        .canvas-wrapper {
+          border-radius: 6px;
+        }
+      }
+      @media (min-width: 761px) and (pointer: fine) {
+        .hero-card,
+        .controls,
+        .studio-showcase {
+          scroll-margin-top: 18px;
+        }
+      }
       #fxCanvas {
         position: fixed;
         inset: 0;
@@ -1126,6 +1181,7 @@
         transition:
           transform 0.12s ease-out,
           box-shadow 0.25s ease;
+        touch-action: pan-y;
       }
       .canvas-wrapper.typing-pulse {
         box-shadow:
