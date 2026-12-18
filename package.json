@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "format": "prettier --write src/index.html --print-width 200 --html-whitespace-sensitivity ignore --prose-wrap never",
+    "build": "html-minifier-terser src/index.html -o dist/index.html --collapse-whitespace --remove-comments --minify-css --minify-js",
+    "check": "npm run build && node scripts/check-build.js"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0",
+    "prettier": "3.8.1"
+  }
+}
