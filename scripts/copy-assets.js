@@ -12,3 +12,5 @@ fs.copyFileSync(
 );
 fs.copyFileSync(path.join("src", "style.css"), path.join("dist", "style.css"));
 fs.copyFileSync(path.join("src", "script.js"), path.join("dist", "script.js"));
+fs.copyFileSync(path.join("src", "robots.txt"), path.join("dist", "robots.txt"));
+fs.copyFileSync(path.join("src", "sitemap.xml"), path.join("dist", "sitemap.xml"));

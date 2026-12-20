@@ -261,21 +261,14 @@ const REQUIRE_VERIFICATION = !1,
         ((ctx.fillStyle = "#ffffff"),
           ctx.fillText(n, a, 740),
           (ctx.fillStyle = "#e2e8f0"),
-          (ctx.font = "600 17px 'Consolas', 'Courier New', monospace"),
+          (ctx.font = "700 25px 'Consolas', 'Courier New', monospace"),
           ctx.fillText("For attending Building AI Applications", a, 798),
-          ctx.fillText("with Amazon Bedrock", a, 821),
+          ctx.fillText("with Amazon Bedrock", a, 835),
           drawSignature(a, 940),
           (ctx.fillStyle = "#e2e8f0"),
           (ctx.font = "600 17px 'Consolas', 'Courier New', monospace"),
           ctx.fillText("Community Program Manager", a, 994),
           ctx.fillText("AWS Student Builder Groups", a, 1018));
-        if (certificateMetadata) {
-          ((ctx.fillStyle = "#94a3b8"),
-            (ctx.textAlign = "center"),
-            (ctx.font = "600 14px 'Consolas', 'Courier New', monospace"),
-            ctx.fillText(`Certificate ID: ${certificateMetadata.id}`, 449, 1040),
-            ctx.fillText(`Issued: ${certificateMetadata.issueDate}`, 449, 1060));
-        }
       }
       let typingTimer,
         drawRafId = null,
@@ -439,8 +432,14 @@ const REQUIRE_VERIFICATION = !1,
           "Escape" === e.key && fallbackModal.classList.contains("open") && closeFallbackModal();
         }),
         "1" === urlParams.get("admin") && document.getElementById("adminPanel").classList.add("visible"));
-      const supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches,
-        prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection,
+        lowPowerMode =
+          (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+          (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+          Boolean(connection && (connection.saveData || ["slow-2g", "2g", "3g"].includes(connection.effectiveType))),
+        supportsHoverTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches,
+        prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || lowPowerMode;
+      document.body.classList.toggle("low-power", lowPowerMode);
       const cursorTracker = document.getElementById("cursorTracker"),
         cursorRing = cursorTracker && cursorTracker.querySelector(".cursor-ring");
       if (cursorTracker && cursorRing && supportsHoverTilt && !prefersReducedMotion) {

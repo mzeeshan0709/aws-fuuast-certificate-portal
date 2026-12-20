@@ -4,18 +4,18 @@ A single-page certificate portal for AWS Student Builder Group at FUUAST, Islama
 
 ## Local development
 
-Install dependencies and preview the formatted source:
+Install dependencies and preview the production build:
 
 ```powershell
 npm install
-npx serve .
+npx serve dist
 ```
 
-Open `index.html`, or preview `src/index.html` from the local server.
+Open the local URL printed by `serve`. Edit the files under `src/`, then run `npm run build` before previewing.
 
 ## Build
 
-The formatted editable source is [src/index.html](src/index.html). `dist/index.html` is the minified production build.
+The editable source is under [src/](src/). `dist/` is the production build.
 
 ```powershell
 npm run format
@@ -26,12 +26,6 @@ npm run check
 - `npm run format` formats `src/index.html`.
 - `npm run build` creates `dist/index.html`.
 - `npm run check` builds and validates embedded script syntax.
-
-After editing the source, copy it to the repository root page before committing if `index.html` should reflect the same formatted source:
-
-```powershell
-Copy-Item src/index.html index.html -Force
-```
 
 ## Deployment
 
