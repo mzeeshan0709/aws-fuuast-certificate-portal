@@ -10,3 +10,5 @@ fs.copyFileSync(
   path.join("assets", "favicon.svg"),
   path.join("dist", "assets", "favicon.svg"),
 );
+fs.copyFileSync(path.join("src", "style.css"), path.join("dist", "style.css"));
+fs.copyFileSync(path.join("src", "script.js"), path.join("dist", "script.js"));
