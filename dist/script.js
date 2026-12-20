@@ -44,7 +44,6 @@ const REQUIRE_VERIFICATION = !1,
         titleCaseBtn = document.getElementById("titleCaseBtn"),
         canvasWrapper = document.getElementById("canvasWrapper"),
         downloadBtn = document.getElementById("downloadBtn"),
-        shareBtn = document.getElementById("shareBtn"),
         controlsBar = document.getElementById("controlsBar"),
         fallbackModal = document.getElementById("fallbackModal"),
         fallbackPreviewImg = document.getElementById("fallbackPreviewImg"),
@@ -297,12 +296,17 @@ const REQUIRE_VERIFICATION = !1,
           a !== input.value && ((input.value = a), input.setSelectionRange(e, t));
         }
         const e = input.value;
+        const inputGroup = input.closest(".input-group");
         (clearBtn.classList.toggle("visible", e.length > 0),
           scheduleCertificateDraw(e),
+          inputGroup.classList.remove("name-typing"),
+          void inputGroup.offsetWidth,
+          inputGroup.classList.add("name-typing"),
           canvasWrapper.classList.add("typing-pulse"),
           clearTimeout(typingTimer),
           (typingTimer = setTimeout(() => {
             canvasWrapper.classList.remove("typing-pulse");
+            inputGroup.classList.remove("name-typing");
           }, 320)));
       }
       (input.addEventListener("input", syncInputState),
@@ -324,7 +328,7 @@ const REQUIRE_VERIFICATION = !1,
         verifyInput = document.getElementById("verifyInput"),
         verifyBadge = document.getElementById("verifyBadge");
       function setActionsDisabled(e) {
-        ((downloadBtn.disabled = e), (shareBtn.disabled = e));
+        downloadBtn.disabled = e;
       }
       async function checkVerification() {
         if (!verificationActive) return (setActionsDisabled(!1), void controlsBar.classList.remove("has-verify"));
@@ -336,34 +340,7 @@ const REQUIRE_VERIFICATION = !1,
         ((verifyBadge.textContent = a ? "VERIFIED" : "LOCKED"), (verifyBadge.className = a ? "verify-badge unlocked" : "verify-badge locked"), setActionsDisabled(!a));
       }
       function initNativeShareSupport() {
-        try {
-          if (navigator.share && navigator.canShare) {
-            const e = new File([new Blob(["x"], { type: "image/png" })], "cert.png", { type: "image/png" });
-            navigator.canShare({ files: [e] }) && shareBtn.classList.add("supported");
-          }
-        } catch {}
-      }
-      async function shareCertificateImage() {
-        if (shareBtn.disabled || !requireValidName()) return;
-        const e = input.value
-          .trim()
-          .replace(/[^a-z0-9]/gi, "_")
-          .toLowerCase();
-        canvas.toBlob(async (t) => {
-          if (!t) return void showToast("Could not prepare image for sharing.");
-          const a = new File([t], `${e}_certificate.png`, {
-            type: "image/png",
-          });
-          try {
-            await navigator.share({
-              files: [a],
-              title: "AWS × FUUAST Certificate",
-              text: "Honored to receive my official certificate from @AWS SBG Fuuast - Islamabad!",
-            });
-          } catch (e) {
-            e && "AbortError" !== e.name && openFallbackModal();
-          }
-        }, "image/png");
+        // Native image sharing was removed; LinkedIn uses the dedicated button below.
       }
       function openFallbackModal() {
         ((fallbackPreviewImg.src = canvas.toDataURL("image/png")), fallbackModal.classList.add("open"));
@@ -380,14 +357,16 @@ const REQUIRE_VERIFICATION = !1,
       }
       async function copyLinkedInCaption() {
         const e = [
-          "Honored to receive my official certificate from @AWS SBG Fuuast - Islamabad! ☁️🚀",
+          "Proud to receive my AWS Student Builder Group certificate at FUUAST, Islamabad! ☁️🚀",
           "",
-          "Grateful to @Zeeshan Laghari and the entire organizing team for an inspiring cloud learning experience with AWS Student Builder Groups.",
+          "Thank you @Zeeshan Laghari and @AWS Student Builder Group FUUAST ISB for the guidance and inspiring learning experience.",
           "",
           "#AWS #AWSSBG #FUUAST #CloudComputing #Islamabad",
         ].join("\n");
+        window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(e)}&url=${encodeURIComponent(window.location.href)}`, "_blank", "noopener,noreferrer");
         try {
-          (await navigator.clipboard.writeText(e), showToast("LinkedIn post caption copied to clipboard!"));
+          await navigator.clipboard.writeText(e);
+          showToast("LinkedIn post caption copied to clipboard!");
         } catch {
           showToast("Could not access clipboard. Please copy manually.");
         }
@@ -760,10 +739,4 @@ const REQUIRE_VERIFICATION = !1,
           }, 2000);
         };
 
-        window.shareCertificateImage = () => {
-          const url = encodeURIComponent(window.location.href);
-          window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank", "noopener,noreferrer");
-        };
-
-        window.copyLinkedInCaption = () => window.shareCertificateImage();
       })();

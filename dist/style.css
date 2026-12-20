@@ -793,6 +793,17 @@
         display: flex;
         align-items: center;
       }
+      .input-group.name-typing {
+        animation: nameFieldPulse 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .input-group.name-typing input {
+        border-color: rgba(7, 224, 119, 0.78);
+        box-shadow: 0 0 0 3px rgba(7, 224, 119, 0.12);
+      }
+      @keyframes nameFieldPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.006); }
+      }
       .input-leading-icon {
         position: absolute;
         left: 14px;
@@ -1213,6 +1224,12 @@
           0 24px 56px rgba(0, 0, 0, 0.78),
           0 0 0 1.5px rgba(7, 224, 119, 0.65),
           0 0 34px rgba(7, 224, 119, 0.24);
+        animation: nameTypingPulse 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes nameTypingPulse {
+        0% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1); }
+        45% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.008); }
+        100% { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1); }
       }
       .glare-overlay {
         position: absolute;
