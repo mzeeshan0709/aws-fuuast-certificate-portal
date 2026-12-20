@@ -4,64 +4,17 @@
         const form = document.getElementById("gateForm");
         const password = document.getElementById("gatePassword");
         const error = document.getElementById("gateError");
-        const timer = document.getElementById("sessionTimer");
-        const timerCount = document.getElementById("timerCount");
         const SESSION_KEY = "aws-fuuast-portal-unlocked";
-        const EXPIRY_KEY = "aws-fuuast-portal-expires";
-        const SESSION_LENGTH = 60 * 1000;
-        let timerInterval;
 
-        const formatTime = (milliseconds) => {
-          const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
-          return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-        };
-
-        const lockWebsite = (message) => {
-          window.clearInterval(timerInterval);
-          sessionStorage.removeItem(SESSION_KEY);
-          sessionStorage.removeItem(EXPIRY_KEY);
-          document.body.classList.add("password-locked");
-          gate.classList.remove("unlocking");
-          timer.classList.remove("visible", "urgent");
-          password.value = "";
-          error.textContent = message || "Time expired. Enter the password again.";
-          window.setTimeout(() => password.focus(), 150);
-        };
-
-        const updateTimer = () => {
-          const remaining = Number(sessionStorage.getItem(EXPIRY_KEY)) - Date.now();
-          if (remaining <= 0) {
-            lockWebsite("Time expired. Enter the password again.");
-            return;
-          }
-          timerCount.textContent = formatTime(remaining);
-          timer.classList.toggle("urgent", remaining <= 15 * 1000);
-        };
-
-        const startTimer = () => {
-          window.clearInterval(timerInterval);
-          updateTimer();
-          timerInterval = window.setInterval(updateTimer, 250);
-        };
-
-        const unlock = (resetTimer) => {
+        const unlock = () => {
           document.body.classList.remove("password-locked");
           gate.classList.add("unlocking");
           sessionStorage.setItem(SESSION_KEY, "true");
-          if (resetTimer || !sessionStorage.getItem(EXPIRY_KEY)) {
-            sessionStorage.setItem(EXPIRY_KEY, String(Date.now() + SESSION_LENGTH));
-          }
-          timer.classList.add("visible");
-          startTimer();
         };
 
-        const savedExpiry = Number(sessionStorage.getItem(EXPIRY_KEY));
-        if (sessionStorage.getItem(SESSION_KEY) === "true" && savedExpiry > Date.now()) {
-          unlock(false);
+        if (sessionStorage.getItem(SESSION_KEY) === "true") {
+          unlock();
         } else {
-          if (sessionStorage.getItem(SESSION_KEY) === "true") {
-            lockWebsite("Time expired. Enter the password again.");
-          }
           window.setTimeout(() => password.focus(), 150);
         }
 
@@ -69,7 +22,7 @@
           event.preventDefault();
           if (password.value.trim().toLowerCase() === "zkmm") {
             error.textContent = "";
-            unlock(true);
+            unlock();
             return;
           }
 

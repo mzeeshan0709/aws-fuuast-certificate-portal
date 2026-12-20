@@ -1420,10 +1420,6 @@
         max-height: calc(100dvh - 32px);
         overflow-y: auto;
       }
-      .session-timer {
-        max-width: calc(100vw - 20px);
-        overflow-wrap: anywhere;
-      }
       .admin-panel,
       .admin-grid,
       .admin-box {
@@ -1543,9 +1539,6 @@
         }
         .gate-card {
           padding: 24px 14px;
-        }
-        .session-timer {
-          line-height: 1.35;
         }
       }
 
@@ -1687,49 +1680,8 @@
         20%, 60% { transform: translateX(-7px); }
         40%, 80% { transform: translateX(7px); }
       }
-      .session-timer {
-        position: fixed;
-        top: 18px;
-        left: 50%;
-        z-index: 9000;
-        width: min(560px, calc(100% - 32px));
-        transform: translate(-50%, -130%);
-        padding: 12px 16px;
-        border: 1px solid rgba(7, 224, 119, 0.48);
-        border-radius: 12px;
-        background: rgba(12, 18, 27, 0.96);
-        color: var(--text-main);
-        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.48);
-        text-align: center;
-        font-size: 13px;
-        font-weight: 700;
-        opacity: 0;
-        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.2s ease;
-      }
-      .session-timer.visible {
-        transform: translate(-50%, 0);
-        opacity: 1;
-      }
-      .session-timer.urgent {
-        border-color: rgba(248, 113, 113, 0.75);
-        color: #fecaca;
-        animation: timerUrgent 0.75s ease-in-out infinite alternate;
-      }
-      .timer-count {
-        color: var(--mint);
-        font-family: var(--font-mono);
-        font-size: 16px;
-      }
-      .session-timer.urgent .timer-count {
-        color: #f87171;
-      }
-      @keyframes timerUrgent {
-        from { box-shadow: 0 12px 36px rgba(248, 113, 113, 0.12); }
-        to { box-shadow: 0 12px 44px rgba(248, 113, 113, 0.38); }
-      }
       @media (max-width: 520px) {
         .gate-card { padding: 28px 20px; }
         .gate-form { flex-direction: column; }
         .gate-submit { width: 100%; }
-        .session-timer { top: 10px; font-size: 12px; }
       }
