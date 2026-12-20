@@ -4,23 +4,29 @@
         const form = document.getElementById("gateForm");
         const password = document.getElementById("gatePassword");
         const error = document.getElementById("gateError");
-        const SESSION_KEY = "aws-fuuast-portal-unlocked";
+        const USED_KEY = "aws-fuuast-portal-password-used";
 
         const unlock = () => {
           document.body.classList.remove("password-locked");
           gate.classList.add("unlocking");
-          sessionStorage.setItem(SESSION_KEY, "true");
         };
 
-        if (sessionStorage.getItem(SESSION_KEY) === "true") {
-          unlock();
-        } else {
-          window.setTimeout(() => password.focus(), 150);
+        if (localStorage.getItem(USED_KEY) === "true") {
+          error.textContent = "This password has already been used.";
+          password.disabled = true;
+          form.querySelector("button[type='submit']").disabled = true;
+          return;
         }
+        window.setTimeout(() => password.focus(), 150);
 
         form.addEventListener("submit", (event) => {
           event.preventDefault();
           if (password.value.trim().toLowerCase() === "zkmm") {
+            if (localStorage.getItem(USED_KEY) === "true") {
+              error.textContent = "This password has already been used.";
+              return;
+            }
+            localStorage.setItem(USED_KEY, "true");
             error.textContent = "";
             unlock();
             return;
