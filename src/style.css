@@ -1730,12 +1730,46 @@
           rgba(7, 11, 16, 0.94);
         backdrop-filter: blur(18px);
         transition: opacity 0.7s ease, visibility 0.7s ease;
+        overflow: hidden;
       }
+      .password-gate::before,
+      .password-gate::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border: 1px solid rgba(7, 224, 119, 0.09);
+        border-radius: 50%;
+        animation: gateOrbit 18s linear infinite;
+      }
+      .password-gate::before { left: -260px; top: -220px; }
+      .password-gate::after { right: -280px; bottom: -250px; animation-direction: reverse; animation-duration: 24s; }
+      .gate-ambient {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .gate-ambient span {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: #38d99b;
+        box-shadow: 0 0 12px rgba(56, 217, 155, 0.9);
+        opacity: 0.5;
+        animation: gateFloat 8s ease-in-out infinite;
+      }
+      .gate-ambient span:nth-child(1) { left: 18%; top: 24%; }
+      .gate-ambient span:nth-child(2) { left: 78%; top: 18%; animation-delay: -2s; }
+      .gate-ambient span:nth-child(3) { left: 12%; top: 72%; animation-delay: -4s; }
+      .gate-ambient span:nth-child(4) { left: 88%; top: 68%; animation-delay: -6s; }
+      .gate-ambient span:nth-child(5) { left: 52%; top: 86%; animation-delay: -3s; }
       .password-gate.unlocking {
         opacity: 0;
         visibility: hidden;
       }
       .gate-card {
+        position: relative;
         width: min(420px, 100%);
         padding: 34px;
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -1744,19 +1778,61 @@
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.58);
         text-align: center;
         animation: gateEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        overflow: hidden;
+      }
+      .gate-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 35%, rgba(7, 224, 119, 0.08) 50%, transparent 65%);
+        transform: translateX(-120%);
+        animation: gateSheen 5s ease-in-out 1.2s infinite;
+        pointer-events: none;
       }
       .gate-lock {
+        position: relative;
+        width: 86px;
+        height: 86px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+      }
+      .gate-lock-core {
         width: 58px;
         height: 58px;
         display: grid;
         place-items: center;
-        margin: 0 auto 18px;
         border: 1px solid rgba(7, 224, 119, 0.48);
         border-radius: 50%;
         color: var(--mint);
         background: rgba(7, 224, 119, 0.1);
         box-shadow: 0 0 34px rgba(7, 224, 119, 0.18);
         animation: gatePulse 2.4s ease-in-out infinite;
+        z-index: 2;
+      }
+      .lock-orbit {
+        position: absolute;
+        inset: 7px;
+        border: 1px solid rgba(56, 189, 248, 0.18);
+        border-radius: 50%;
+        animation: gateSpin 7s linear infinite;
+      }
+      .lock-orbit::after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        left: 50%;
+        top: -3px;
+        border-radius: 50%;
+        background: #38bdf8;
+        box-shadow: 0 0 8px #38bdf8;
+      }
+      .lock-orbit-two {
+        inset: 0;
+        border-color: rgba(7, 224, 119, 0.16);
+        animation-duration: 11s;
+        animation-direction: reverse;
       }
       .gate-title {
         font-family: var(--font-display);
@@ -1803,6 +1879,7 @@
         transform: translateY(-2px);
         box-shadow: 0 10px 24px rgba(7, 224, 119, 0.28);
       }
+      .gate-submit:active { transform: translateY(0) scale(0.98); }
       .gate-error {
         min-height: 18px;
         color: var(--danger);
@@ -1820,6 +1897,16 @@
         0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(7, 224, 119, 0.14); }
         50% { transform: scale(1.06); box-shadow: 0 0 42px rgba(7, 224, 119, 0.34); }
       }
+      @keyframes gateSpin { to { transform: rotate(360deg); } }
+      @keyframes gateOrbit { to { transform: rotate(360deg) scale(1.08); } }
+      @keyframes gateFloat {
+        0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+        50% { transform: translateY(-28px) scale(1.8); opacity: 0.8; }
+      }
+      @keyframes gateSheen {
+        0%, 55% { transform: translateX(-120%); }
+        75%, 100% { transform: translateX(120%); }
+      }
       @keyframes gateShake {
         0%, 100% { transform: translateX(0); }
         20%, 60% { transform: translateX(-7px); }
@@ -1829,4 +1916,16 @@
         .gate-card { padding: 28px 20px; }
         .gate-form { flex-direction: column; }
         .gate-submit { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .password-gate::before,
+        .password-gate::after,
+        .gate-ambient span,
+        .gate-card,
+        .gate-card::before,
+        .gate-lock,
+        .gate-lock-core,
+        .lock-orbit {
+          animation: none !important;
+        }
       }
