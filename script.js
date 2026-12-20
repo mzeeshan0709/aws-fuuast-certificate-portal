@@ -363,7 +363,7 @@ const REQUIRE_VERIFICATION = !1,
           "",
           "#AWS #AWSSBG #FUUAST #CloudComputing #Islamabad",
         ].join("\n");
-        window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(e)}&url=${encodeURIComponent(window.location.href)}`, "_blank", "noopener,noreferrer");
+        window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(e)}`, "_blank", "noopener,noreferrer");
         try {
           await navigator.clipboard.writeText(e);
           showToast("LinkedIn post caption copied to clipboard!");
